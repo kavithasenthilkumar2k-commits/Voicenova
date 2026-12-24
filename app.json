@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "VoiceNova",
+    "slug": "voicenova",
+    "version": "0.1.1",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "com.voicenova.mobile",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSContactsUsageDescription": "Choose only the trusted people you want to contact.",
+        "NSSpeechRecognitionUsageDescription": "Turn your spoken words into communication you can review.",
+        "NSMicrophoneUsageDescription": "Record and understand speech when you choose Listen.",
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "android": {
+      "package": "com.voicenova.mobile",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_CONTACTS",
+        "android.permission.POST_NOTIFICATIONS"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#FCFAF7"
+      }
+    },
+    "plugins": [
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "VoiceNova records speech only when you activate Listen.",
+          "speechRecognitionPermission": "VoiceNova uses speech recognition to help you communicate.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Record your speech when you choose to."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose personal pictures for communication.",
+          "cameraPermission": "Capture a notice to help you understand it."
+        }
+      ],
+      "expo-contacts",
+      "expo-notifications",
+      "expo-secure-store"
+    ],
+    "icon": "./assets/icon.png",
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/icon.png"
+    }
+  }
+}
